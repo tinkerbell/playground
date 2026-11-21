@@ -379,7 +379,8 @@ Run a single combo — `run` may be omitted, so a bare combo name is enough:
 ```
 
 Run every combo a glob pattern matches. Quote the pattern so the shell passes
-it through; `*`, `?` and `[...]` work as they do in the shell:
+it through. Patterns use Go's `path.Match` syntax: `*`, `?` and `[...]` work as
+they do in the shell, except that a class is negated with `[^...]`, not `[!...]`:
 
 ```bash
 ./e2e/run.sh run '*-ipv4-*-direct'                 # both boot modes, both topologies
